@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens for premium black/gold/white theme */
+  --background: oklch(0 0 0); /* Pure black #000000 */
+  --foreground: oklch(0.93 0.01 85.87); /* Off-white #EDE9DD */
+  --card: oklch(0 0 0 / 0.8); /* Semi-transparent black for glass effect */
+  --card-foreground: oklch(0.93 0.01 85.87); /* Off-white text on cards */
+  --popover: oklch(0 0 0 / 0.9); /* Dark popover background */
+  --popover-foreground: oklch(0.93 0.01 85.87); /* Off-white popover text */
+  --primary: oklch(0.75 0.15 85.87); /* Gold #D6A84B */
+  --primary-foreground: oklch(0 0 0); /* Black text on gold */
+  --secondary: oklch(0.15 0 0); /* Dark gray for secondary elements */
+  --secondary-foreground: oklch(0.93 0.01 85.87); /* Off-white on secondary */
+  --muted: oklch(0.25 0 0); /* Muted dark gray */
+  --muted-foreground: oklch(0.7 0.01 85.87); /* Muted off-white */
+  --accent: oklch(0.75 0.15 85.87); /* Gold accent */
+  --accent-foreground: oklch(0 0 0); /* Black on gold accent */
+  --destructive: oklch(0.577 0.245 27.325); /* Keep existing red */
+  --destructive-foreground: oklch(1 0 0); /* White on destructive */
+  --border: oklch(0.75 0.15 85.87 / 0.35); /* Gold border with opacity */
+  --input: oklch(0 0 0 / 0.5); /* Semi-transparent input background */
+  --ring: oklch(0.75 0.15 85.87); /* Gold focus ring */
+  --chart-1: oklch(0.75 0.15 85.87); /* Gold for charts */
+  --chart-2: oklch(0.93 0.01 85.87); /* Off-white for charts */
+  --chart-3: oklch(0.5 0.05 85.87); /* Muted gold for charts */
+  --chart-4: oklch(0.25 0 0); /* Dark for charts */
+  --chart-5: oklch(1 0 0); /* Pure white for charts */
+  --radius: 0rem; /* Sharp corners - no border radius */
+  --sidebar: oklch(0.05 0 0); /* Very dark sidebar */
+  --sidebar-foreground: oklch(0.93 0.01 85.87); /* Off-white sidebar text */
+  --sidebar-primary: oklch(0.75 0.15 85.87); /* Gold sidebar primary */
+  --sidebar-primary-foreground: oklch(0 0 0); /* Black on gold sidebar */
+  --sidebar-accent: oklch(0.15 0 0); /* Dark sidebar accent */
+  --sidebar-accent-foreground: oklch(0.93 0.01 85.87); /* Off-white on sidebar accent */
+  --sidebar-border: oklch(0.75 0.15 85.87 / 0.2); /* Gold sidebar border */
+  --sidebar-ring: oklch(0.75 0.15 85.87); /* Gold sidebar ring */
+}
+
+.dark {
+  /* Dark mode uses same colors since we're already dark-themed */
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.93 0.01 85.87);
+  --card: oklch(0 0 0 / 0.8);
+  --card-foreground: oklch(0.93 0.01 85.87);
+  --popover: oklch(0 0 0 / 0.9);
+  --popover-foreground: oklch(0.93 0.01 85.87);
+  --primary: oklch(0.75 0.15 85.87);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.15 0 0);
+  --secondary-foreground: oklch(0.93 0.01 85.87);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.7 0.01 85.87);
+  --accent: oklch(0.75 0.15 85.87);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.75 0.15 85.87 / 0.35);
+  --input: oklch(0 0 0 / 0.5);
+  --ring: oklch(0.75 0.15 85.87);
+  --chart-1: oklch(0.75 0.15 85.87);
+  --chart-2: oklch(0.93 0.01 85.87);
+  --chart-3: oklch(0.5 0.05 85.87);
+  --chart-4: oklch(0.25 0 0);
+  --chart-5: oklch(1 0 0);
+  --sidebar: oklch(0.05 0 0);
+  --sidebar-foreground: oklch(0.93 0.01 85.87);
+  --sidebar-primary: oklch(0.75 0.15 85.87);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.15 0 0);
+  --sidebar-accent-foreground: oklch(0.93 0.01 85.87);
+  --sidebar-border: oklch(0.75 0.15 85.87 / 0.2);
+  --sidebar-ring: oklch(0.75 0.15 85.87);
+}
+
+@theme inline {
+  /* Updated font variables for Playfair Display and Inter */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: 0rem; /* All radius values set to 0 for sharp corners */
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Fixed custom utility classes with proper syntax */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(214, 168, 75, 0.35);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 32px rgba(214, 168, 75, 0.2), 0 0 64px rgba(214, 168, 75, 0.1);
+  }
+
+  /* Enhanced custom utility classes with more luxury effects */
+  .glow-gold-intense {
+    box-shadow: 0 0 48px rgba(214, 168, 75, 0.4), 0 0 96px rgba(214, 168, 75, 0.2), inset 0 0 24px
+      rgba(214, 168, 75, 0.1);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(
+      135deg,
+      rgba(214, 168, 75, 0.1) 0%,
+      rgba(214, 168, 75, 0.05) 50%,
+      rgba(214, 168, 75, 0.1) 100%
+    );
+  }
+
+  .gold-text-glow {
+    text-shadow: 0 0 20px rgba(214, 168, 75, 0.5), 0 0 40px rgba(214, 168, 75, 0.3);
+  }
+
+  .sharp {
+    border-radius: 0 !important;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Added luxury animations */
+@keyframes goldPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes goldFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-gold-pulse {
+  animation: goldPulse 2s ease-in-out infinite;
+}
+
+.animate-gold-float {
+  animation: goldFloat 3s ease-in-out infinite;
+}
