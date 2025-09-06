@@ -77,6 +77,17 @@
 }
 
 @theme inline {
+  --animate-move: move 5s linear infinite;
+
+  @keyframes move {
+    0% {
+      transform: translateX(-200px);
+    }
+    100% {
+      transform: translateX(200px);
+    }
+  }
+
   /* Updated font variables for Playfair Display and Inter */
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
